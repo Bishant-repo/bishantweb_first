@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-function createMoonlitCloudTexture(): THREE.CanvasTexture {
+function createCharcoalMistTexture(): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -16,10 +16,10 @@ function createMoonlitCloudTexture(): THREE.CanvasTexture {
       size * 0.5,
       size * 0.5
     );
-    grad.addColorStop(0, 'rgba(186, 230, 253, 0.24)');
-    grad.addColorStop(0.36, 'rgba(56, 189, 248, 0.13)');
-    grad.addColorStop(0.68, 'rgba(14, 116, 144, 0.05)');
-    grad.addColorStop(1, 'rgba(5, 9, 18, 0)');
+    grad.addColorStop(0, 'rgba(209, 178, 111, 0.14)');
+    grad.addColorStop(0.38, 'rgba(130, 126, 118, 0.09)');
+    grad.addColorStop(0.7, 'rgba(74, 74, 79, 0.04)');
+    grad.addColorStop(1, 'rgba(28, 28, 30, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
   }
@@ -66,29 +66,29 @@ export function CloudscapeCanvas() {
     const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 100);
     camera.position.set(0, 0, 14);
 
-    // Nocturnal rim-lighting for smoked glass orbs
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.55);
+    // Warm champagne-gold & alabaster studio lighting
+    const ambientLight = new THREE.AmbientLight(0xd4d4d8, 0.48);
     scene.add(ambientLight);
-    const keyLight = new THREE.DirectionalLight(0x7dd3fc, 1.45);
+    const keyLight = new THREE.DirectionalLight(0xf5f0e1, 1.25);
     keyLight.position.set(6, 10, 10);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x22d3ee, 1.0);
+    const rimLight = new THREE.DirectionalLight(0xd1b26f, 0.95);
     rimLight.position.set(-8, -4, 6);
     scene.add(rimLight);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. Multi-layer moonlit stratosphere clouds
-    const cloudTexture = createMoonlitCloudTexture();
-    const cloudCount = isMobile ? 14 : 24;
+    // 1. Subtle warm charcoal-gold atmospheric clouds
+    const cloudTexture = createCharcoalMistTexture();
+    const cloudCount = isMobile ? 12 : 20;
     const clouds: { sprite: THREE.Sprite; speed: number; baseY: number; amp: number; phase: number }[] = [];
 
     for (let i = 0; i < cloudCount; i++) {
       const mat = new THREE.SpriteMaterial({
         map: cloudTexture,
         transparent: true,
-        opacity: 0.28 + Math.random() * 0.26,
+        opacity: 0.22 + Math.random() * 0.22,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       });
@@ -96,23 +96,23 @@ export function CloudscapeCanvas() {
       const layer = i % 3;
       const spreadX = layer === 0 ? 22 : layer === 1 ? 18 : 14;
       const z = layer === 0 ? -9 - Math.random() * 4 : layer === 1 ? -4 - Math.random() * 3 : 0.5 + Math.random() * 2;
-      const scale = layer === 0 ? 9 + Math.random() * 4 : layer === 1 ? 6 + Math.random() * 3 : 3.6 + Math.random() * 2;
+      const scale = layer === 0 ? 9 + Math.random() * 4 : layer === 1 ? 6 + Math.random() * 3 : 3.5 + Math.random() * 2;
       const y = (Math.random() - 0.5) * 9.5;
       sprite.position.set((Math.random() - 0.5) * spreadX, y, z);
       sprite.scale.set(scale * 1.5, scale * 0.9, 1);
       rootGroup.add(sprite);
       clouds.push({
         sprite,
-        speed: (layer === 0 ? 0.14 : layer === 1 ? 0.22 : 0.32) * (i % 2 === 0 ? 1 : -1),
+        speed: (layer === 0 ? 0.12 : layer === 1 ? 0.19 : 0.28) * (i % 2 === 0 ? 1 : -1),
         baseY: y,
-        amp: 0.25 + Math.random() * 0.35,
+        amp: 0.24 + Math.random() * 0.3,
         phase: Math.random() * Math.PI * 2,
       });
     }
 
-    // 2. Floating obsidian smoked-glass spheres catching glacier sky specular reflections
+    // 2. Matte graphite & brushed-gold metallic orbs
     const sphereGeo = new THREE.SphereGeometry(1, 24, 24);
-    const sphereCount = isMobile ? 8 : 15;
+    const sphereCount = isMobile ? 7 : 13;
     const spheres: {
       mesh: THREE.Mesh;
       basePos: THREE.Vector3;
@@ -122,16 +122,16 @@ export function CloudscapeCanvas() {
     }[] = [];
 
     for (let i = 0; i < sphereCount; i++) {
+      const isGoldAccent = i % 4 === 0;
       const mat = new THREE.MeshPhysicalMaterial({
-        color: i % 3 === 0 ? 0x0f2744 : i % 3 === 1 ? 0x11314d : 0x0b1f38,
-        emissive: i % 2 === 0 ? 0x0369a1 : 0x0e7490,
-        emissiveIntensity: 0.22,
+        color: isGoldAccent ? 0x8f7744 : 0x2e2e32,
+        emissive: isGoldAccent ? 0xd1b26f : 0x3a3a40,
+        emissiveIntensity: isGoldAccent ? 0.18 : 0.08,
         transparent: true,
-        opacity: 0.58 + Math.random() * 0.22,
-        roughness: 0.12,
-        metalness: 0.28,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
+        opacity: isGoldAccent ? 0.52 : 0.62,
+        roughness: isGoldAccent ? 0.24 : 0.3,
+        metalness: isGoldAccent ? 0.72 : 0.35,
+        clearcoat: 0.7,
       });
       const mesh = new THREE.Mesh(sphereGeo, mat);
       const angle = (i / sphereCount) * Math.PI * 2 + Math.random() * 0.35;
@@ -139,7 +139,7 @@ export function CloudscapeCanvas() {
       const x = Math.cos(angle) * radius * 1.28;
       const y = Math.sin(angle) * radius * 0.74;
       const z = -2.5 + Math.random() * 3.8;
-      const r = 0.16 + Math.random() * 0.34;
+      const r = 0.14 + Math.random() * 0.3;
       mesh.scale.setScalar(r);
       mesh.position.set(x, y, z);
       rootGroup.add(mesh);
@@ -147,36 +147,36 @@ export function CloudscapeCanvas() {
         mesh,
         basePos: new THREE.Vector3(x, y, z),
         baseScale: r,
-        speed: 0.4 + Math.random() * 0.55,
+        speed: 0.36 + Math.random() * 0.45,
         phase: Math.random() * Math.PI * 2,
       });
     }
 
-    // 3. Luminous sky-cyan network constellation
-    const nodeCount = isMobile ? 26 : 52;
+    // 3. Fine brushed-gold & warm alabaster network constellation
+    const nodeCount = isMobile ? 22 : 42;
     const nodePositions = new Float32Array(nodeCount * 3);
     const nodeVelocities: { x: number; y: number; z: number }[] = [];
 
     for (let i = 0; i < nodeCount; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const radius = 3.1 + Math.random() * 7.0;
+      const radius = 3.2 + Math.random() * 6.8;
       nodePositions[i * 3] = Math.cos(angle) * radius * 1.32;
       nodePositions[i * 3 + 1] = Math.sin(angle) * radius * 0.82;
       nodePositions[i * 3 + 2] = -3.5 + Math.random() * 5;
       nodeVelocities.push({
-        x: (Math.random() - 0.5) * 0.0052,
-        y: (Math.random() - 0.5) * 0.0042,
-        z: (Math.random() - 0.5) * 0.003,
+        x: (Math.random() - 0.5) * 0.0045,
+        y: (Math.random() - 0.5) * 0.0038,
+        z: (Math.random() - 0.5) * 0.0028,
       });
     }
 
     const pointsGeo = new THREE.BufferGeometry();
     pointsGeo.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3));
     const pointsMat = new THREE.PointsMaterial({
-      color: 0x7dd3fc,
-      size: isMobile ? 0.085 : 0.095,
+      color: 0xd1b26f,
+      size: isMobile ? 0.075 : 0.085,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.58,
     });
     const pointCloud = new THREE.Points(pointsGeo, pointsMat);
     rootGroup.add(pointCloud);
@@ -186,14 +186,14 @@ export function CloudscapeCanvas() {
     const lineGeo = new THREE.BufferGeometry();
     lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xd1b26f,
       transparent: true,
-      opacity: 0.2,
+      opacity: 0.14,
     });
     const networkLines = new THREE.LineSegments(lineGeo, lineMat);
     rootGroup.add(networkLines);
 
-    // 4. Precision orbital rings
+    // 4. Precision brushed-gold & pewter orbital arcs
     const createOrbitalRing = (rx: number, ry: number, tiltX: number, tiltY: number, color: number, opacity: number) => {
       const curve = new THREE.EllipseCurve(0, 0, rx, ry, 0, Math.PI * 2, false, 0);
       const pts = curve.getPoints(108).map((p) => new THREE.Vector3(p.x, p.y, 0));
@@ -204,8 +204,8 @@ export function CloudscapeCanvas() {
       return loop;
     };
 
-    const ringA = createOrbitalRing(5.1, 3.8, 0.28, -0.22, 0x38bdf8, 0.24);
-    const ringB = createOrbitalRing(6.8, 5.0, -0.24, 0.18, 0x22d3ee, 0.16);
+    const ringA = createOrbitalRing(5.1, 3.8, 0.28, -0.22, 0xd1b26f, 0.22);
+    const ringB = createOrbitalRing(6.8, 5.0, -0.24, 0.18, 0x7c7c85, 0.16);
     rootGroup.add(ringA);
     rootGroup.add(ringB);
 
@@ -266,12 +266,12 @@ export function CloudscapeCanvas() {
       pulseEnergy *= 0.965;
       if (pulseEnergy < 0.002) pulseEnergy = 0;
 
-      rootGroup.rotation.y = currentMouseX * 0.095 + orbitSpinOffset * 0.35;
-      rootGroup.rotation.x = -currentMouseY * 0.06;
+      rootGroup.rotation.y = currentMouseX * 0.09 + orbitSpinOffset * 0.35;
+      rootGroup.rotation.x = -currentMouseY * 0.055;
       camera.position.y = -scrollFactor * 1.4;
       camera.position.z = 14 + scrollFactor * 2.2 - pulseEnergy * 0.55;
 
-      const cloudBoost = 1 + pulseEnergy * 2.6;
+      const cloudBoost = 1 + pulseEnergy * 2.4;
       for (const c of clouds) {
         c.sprite.position.x += c.speed * 0.012 * cloudBoost;
         if (c.sprite.position.x > 13) c.sprite.position.x = -13;
@@ -281,17 +281,17 @@ export function CloudscapeCanvas() {
 
       for (const s of spheres) {
         const radialScale = 1 + pulseEnergy * 0.14;
-        s.mesh.position.y = s.basePos.y * radialScale + Math.sin(t * s.speed + s.phase) * 0.28;
-        s.mesh.position.x = s.basePos.x * radialScale + Math.cos(t * s.speed * 0.7 + s.phase) * 0.16;
+        s.mesh.position.y = s.basePos.y * radialScale + Math.sin(t * s.speed + s.phase) * 0.26;
+        s.mesh.position.x = s.basePos.x * radialScale + Math.cos(t * s.speed * 0.7 + s.phase) * 0.15;
         s.mesh.scale.setScalar(s.baseScale * (1 + pulseEnergy * 0.18));
       }
 
-      ringA.rotation.z = t * 0.045 + orbitSpinOffset;
-      ringB.rotation.z = -t * 0.032 - orbitSpinOffset * 0.7;
-      (ringA.material as THREE.LineBasicMaterial).opacity = 0.22 + pulseEnergy * 0.38;
-      (ringB.material as THREE.LineBasicMaterial).opacity = 0.16 + pulseEnergy * 0.3;
+      ringA.rotation.z = t * 0.04 + orbitSpinOffset;
+      ringB.rotation.z = -t * 0.03 - orbitSpinOffset * 0.7;
+      (ringA.material as THREE.LineBasicMaterial).opacity = 0.2 + pulseEnergy * 0.35;
+      (ringB.material as THREE.LineBasicMaterial).opacity = 0.14 + pulseEnergy * 0.25;
 
-      const velBoost = 1 + pulseEnergy * 3.0;
+      const velBoost = 1 + pulseEnergy * 2.8;
       const posArr = pointsGeo.attributes.position.array as Float32Array;
       for (let i = 0; i < nodeCount; i++) {
         posArr[i * 3] += nodeVelocities[i].x * velBoost;
@@ -326,7 +326,7 @@ export function CloudscapeCanvas() {
           }
         }
       }
-      lineMat.opacity = 0.2 + pulseEnergy * 0.28;
+      lineMat.opacity = 0.14 + pulseEnergy * 0.24;
       lineGeo.setDrawRange(0, segIndex * 2);
       lineGeo.attributes.position.needsUpdate = true;
 
@@ -356,17 +356,12 @@ export function CloudscapeCanvas() {
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-      {/* Subtle nocturnal atmospheric cloud drifts */}
-      <div className="animate-cloud-slow absolute -top-24 -left-24 h-[460px] w-[620px] rounded-full bg-sky-500/10 blur-3xl" />
-      <div className="animate-cloud-reverse absolute top-1/4 -right-28 h-[420px] w-[560px] rounded-full bg-cyan-500/10 blur-3xl" />
-      <div className="animate-cloud-slow absolute -bottom-24 left-1/4 h-[360px] w-[640px] rounded-full bg-sky-400/8 blur-3xl" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="animate-cloud-slow absolute -top-24 -left-24 h-[460px] w-[620px] rounded-full bg-[#2E2E32]/45 blur-3xl" />
+      <div className="animate-cloud-reverse absolute top-1/4 -right-28 h-[420px] w-[560px] rounded-full bg-[#D1B26F]/[0.05] blur-3xl" />
+      <div className="animate-cloud-slow absolute -bottom-24 left-1/4 h-[360px] w-[640px] rounded-full bg-[#2E2E32]/35 blur-3xl" />
 
-      {/* Three.js 3D Midnight Cloudscape layer */}
-      {webglReady && <div ref={mountRef} className="absolute inset-0 h-full w-full opacity-95" />}
+      {webglReady && <div ref={mountRef} className="absolute inset-0 h-full w-full opacity-90" />}
     </div>
   );
 }

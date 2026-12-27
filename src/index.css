@@ -3,16 +3,17 @@
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 
-  --color-obsidian-base: #050912;
-  --color-obsidian-surface: #0A1324;
-  --color-obsidian-elevated: #0F1C33;
-  --color-cloud-sky: #38BDF8;
-  --color-cloud-electric: #0EA5E9;
-  --color-cloud-cyan: #22D3EE;
-  --color-ink-primary: #F8FAFC;
-  --color-ink-secondary: #CBD5E1;
-  --color-ink-muted: #94A3B8;
+  /* Exact Charcoal & Soft Gold Palette */
+  --color-charcoal: #1C1C1E;
+  --color-charcoal-deep: #151517;
+  --color-graphite: #2E2E32;
+  --color-pewter: #4A4A4F;
+  --color-gold: #D1B26F;
+  --color-gold-bright: #DFC58A;
+  --color-alabaster: #F5F5F5;
+  --color-stone: #A8A8B0;
 }
 
 @layer base {
@@ -23,68 +24,78 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-obsidian-base);
-    color: var(--color-ink-primary);
+    background-color: var(--color-charcoal);
+    color: var(--color-alabaster);
     scroll-behavior: smooth;
     color-scheme: dark;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1, h2 {
+    font-family: var(--font-serif);
+  }
+
+  h3, h4, .font-display {
     font-family: var(--font-display);
   }
 
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
   :focus-visible {
-    outline: 2px solid #38BDF8;
+    outline: 1.5px solid #D1B26F;
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
 }
 
-/* Midnight Stratosphere Cloudscape hero atmosphere */
+/* Editorial Charcoal & Soft Gold hero backdrop (zero neon blue/AI glow) */
 .cloudscape-hero-bg {
   background:
-    radial-gradient(54% 46% at 50% 48%, rgba(56, 189, 248, 0.14) 0%, rgba(14, 165, 233, 0.06) 44%, rgba(5, 9, 18, 0) 76%),
-    radial-gradient(38% 34% at 16% 24%, rgba(14, 165, 233, 0.12) 0%, rgba(5, 9, 18, 0) 72%),
-    radial-gradient(36% 32% at 84% 28%, rgba(34, 211, 238, 0.1) 0%, rgba(5, 9, 18, 0) 72%),
-    linear-gradient(180deg, #040811 0%, #071020 52%, #050912 100%);
+    radial-gradient(50% 42% at 50% 48%, rgba(209, 178, 111, 0.1) 0%, rgba(46, 46, 50, 0.28) 46%, rgba(28, 28, 30, 0) 76%),
+    radial-gradient(38% 32% at 18% 22%, rgba(74, 74, 79, 0.24) 0%, rgba(28, 28, 30, 0) 70%),
+    radial-gradient(34% 30% at 82% 28%, rgba(209, 178, 111, 0.06) 0%, rgba(28, 28, 30, 0) 70%),
+    linear-gradient(180deg, #18181A 0%, #1C1C1E 55%, #19191B 100%);
 }
 
 .cloudscape-section-soft {
-  background:
-    radial-gradient(60% 50% at 50% 0%, rgba(14, 165, 233, 0.06) 0%, rgba(5, 9, 18, 0) 70%),
-    linear-gradient(180deg, #050912 0%, #081224 50%, #050912 100%);
+  background: linear-gradient(180deg, #1C1C1E 0%, #222225 50%, #1C1C1E 100%);
 }
 
-/* Luxury obsidian smoked-glass surfaces */
+/* Tailored matte editorial surfaces (restrained depth, hairline borders) */
 .glass-panel {
-  background: linear-gradient(160deg, rgba(16, 28, 49, 0.78) 0%, rgba(9, 17, 32, 0.86) 100%);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(165deg, rgba(46, 46, 50, 0.72) 0%, rgba(32, 32, 36, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(74, 74, 79, 0.62);
   box-shadow:
-    0 24px 56px -22px rgba(0, 0, 0, 0.78),
-    0 2px 12px -2px rgba(2, 132, 199, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 22px 48px -24px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(245, 245, 245, 0.05);
 }
 
 .glass-panel-subtle {
-  background: rgba(12, 22, 40, 0.72);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(36, 36, 40, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(74, 74, 79, 0.55);
   box-shadow:
-    0 12px 32px -16px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 10px 28px -16px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(245, 245, 245, 0.04);
 }
 
 .glass-nav {
-  background: rgba(5, 10, 20, 0.95);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(24, 24, 26, 0.98);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(74, 74, 79, 0.55);
 }
 
-/* Soft drifting nocturnal cloud layers */
+/* Signature editorial gold hairline rule */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(209, 178, 111, 0.85) 0%, rgba(209, 178, 111, 0.15) 100%);
+}
+
 @keyframes cloudDriftSlow {
   0% {
     transform: translate3d(-3%, 0, 0) scale(1);
@@ -109,25 +120,12 @@
   }
 }
 
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
 .animate-cloud-slow {
-  animation: cloudDriftSlow 26s ease-in-out infinite;
+  animation: cloudDriftSlow 28s ease-in-out infinite;
 }
 
 .animate-cloud-reverse {
-  animation: cloudDriftReverse 32s ease-in-out infinite;
-}
-
-.animate-gentle-float {
-  animation: gentleFloat 6s ease-in-out infinite;
+  animation: cloudDriftReverse 34s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -135,27 +133,26 @@
     scroll-behavior: auto;
   }
   .animate-cloud-slow,
-  .animate-cloud-reverse,
-  .animate-gentle-float {
+  .animate-cloud-reverse {
     animation: none !important;
   }
 }
 
-/* Dark sleek scrollbar */
+/* Charcoal & Pewter scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050912;
+  background: #1C1C1E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #4A4A4F;
   border-radius: 9999px;
-  border: 2px solid #050912;
+  border: 2px solid #1C1C1E;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #D1B26F;
 }

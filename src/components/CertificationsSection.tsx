@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { BadgeCheck, Clock, Expand, ExternalLink, ShieldCheck } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
 import type { LightboxPayload } from './LightboxModal';
 
@@ -29,14 +28,15 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-display text-xs font-semibold tracking-[0.24em] text-sky-400 uppercase">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#D1B26F] uppercase">
               CERTIFICATIONS &amp; PROFESSIONAL DEVELOPMENT
             </p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
+            <h2 className="font-editorial mt-3 text-4xl font-semibold tracking-tight text-[#F5F5F5] sm:text-5xl">
               Verified Credentials &amp; Ongoing Cloud Mastery.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-400">
-              Filter by focus area or open any certificate to inspect the full credential and verification details. Active exam preparation is always distinguished from completed certifications.
+            <div className="gold-rule mt-4 w-16" />
+            <p className="mt-4 text-sm leading-relaxed text-[#A8A8B0] sm:text-base">
+              Filter by focus area or open any certificate to inspect the full credential and verification details. Active exam preparation is clearly distinguished from completed certifications.
             </p>
           </div>
 
@@ -47,10 +47,10 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                 type="button"
                 id={`cert-filter-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 onClick={() => setActiveFilter(cat)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                   activeFilter === cat
-                    ? 'bg-sky-400 text-slate-950 shadow-sm shadow-sky-400/20'
-                    : 'border border-slate-700/80 bg-slate-900/80 text-slate-300 hover:border-sky-400/50'
+                    ? 'bg-[#D1B26F] text-[#1C1C1E]'
+                    : 'border border-[#4A4A4F] bg-[#2E2E32]/70 text-[#C4C4CA] hover:border-[#D1B26F]/60'
                 }`}
               >
                 {cat}
@@ -71,11 +71,10 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}
-                className={`glass-panel group flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 ${
-                  isPrep ? 'border-amber-400/35' : 'hover:border-sky-400/45'
+                className={`glass-panel group flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 ${
+                  isPrep ? 'border-[#D1B26F]/45' : 'hover:border-[#D1B26F]/55'
                 }`}
               >
-                {/* Museum-Matted Certificate Surface */}
                 {cert.image ? (
                   <button
                     type="button"
@@ -89,43 +88,31 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                         externalLabel: 'Verify on Coursera',
                       })
                     }
-                    className="relative aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-slate-800 bg-slate-950/85 p-3 text-left"
+                    className="relative aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-[#4A4A4F]/45 bg-[#18181A] p-3 text-left"
                     aria-label={`Open ${cert.title} certificate preview`}
                   >
-                    <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-slate-900/90 p-1.5 ring-1 ring-slate-800/80">
+                    <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-lg bg-[#242428] p-1.5">
                       <img
                         src={cert.image}
                         alt={cert.title}
                         loading="lazy"
-                        className="h-full w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full rounded object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <span className="absolute right-4 bottom-4 inline-flex items-center gap-1 rounded-full border border-slate-700/70 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 backdrop-blur-md">
-                      <Expand className="h-3 w-3 text-sky-400" />
-                      <span>Inspect</span>
+                    <span className="absolute right-4 bottom-4 rounded-full border border-[#4A4A4F] bg-[#1C1C1E]/90 px-2.5 py-1 text-[11px] font-medium text-[#D1B26F] backdrop-blur-md">
+                      Inspect
                     </span>
                   </button>
                 ) : (
-                  <div
-                    className={`flex aspect-[16/11] flex-col items-center justify-center border-b p-6 text-center ${
-                      isPrep
-                        ? 'border-amber-400/20 bg-gradient-to-br from-amber-500/12 via-slate-900 to-sky-500/10'
-                        : 'border-slate-800 bg-gradient-to-br from-sky-500/12 via-slate-900 to-cyan-500/10'
-                    }`}
-                  >
-                    <span
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
-                        isPrep
-                          ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30'
-                          : 'bg-sky-400/15 text-sky-300 ring-1 ring-sky-400/30'
-                      }`}
-                    >
-                      {isPrep ? <Clock className="h-6 w-6" /> : <ShieldCheck className="h-6 w-6" />}
+                  <div className="flex aspect-[16/11] flex-col items-center justify-center border-b border-[#4A4A4F]/45 bg-[#18181A] p-6 text-center">
+                    <span className="text-[11px] font-semibold tracking-[0.22em] text-[#D1B26F] uppercase">
+                      {isPrep ? 'IN PREPARATION' : 'CREDENTIAL'}
                     </span>
-                    <p className="font-display mt-3 text-sm font-bold text-slate-100">
+                    <p className="font-editorial mt-2 text-2xl font-semibold text-[#F5F5F5]">
                       {cert.shortName}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <div className="gold-rule mt-2.5 w-10" />
+                    <p className="mt-2.5 text-xs text-[#A8A8B0]">
                       {isPrep
                         ? 'Ongoing Apprenticeship · Exam Not Yet Taken'
                         : 'Verified Professional Credential'}
@@ -133,44 +120,35 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                   </div>
                 )}
 
-                {/* Details */}
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                        isPrep
-                          ? 'border border-amber-400/35 bg-amber-400/12 text-amber-300'
-                          : 'bg-sky-400/15 text-sky-300'
+                      className={`font-semibold tracking-wider uppercase ${
+                        isPrep ? 'text-[#DFC58A]' : 'text-[#D1B26F]'
                       }`}
                     >
-                      {isPrep ? (
-                        <Clock className="h-3 w-3" />
-                      ) : (
-                        <BadgeCheck className="h-3 w-3" />
-                      )}
                       {cert.status}
                     </span>
-                    <span className="text-xs font-medium text-slate-400">{cert.date}</span>
+                    <span className="text-[#A8A8B0]">{cert.date}</span>
                   </div>
 
-                  <h3 className="font-display mt-3 text-base font-bold leading-snug text-slate-50">
+                  <h3 className="font-display mt-3 text-base font-semibold leading-snug text-[#F5F5F5]">
                     {cert.title}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold text-sky-300">{cert.issuer}</p>
-                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                  <p className="mt-1 text-xs font-medium text-[#D1B26F]/90">{cert.issuer}</p>
+                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[#C4C4CA] sm:text-[13px]">
                     {cert.summary}
                   </p>
 
                   {cert.verifyUrl && (
-                    <div className="mt-4 border-t border-slate-800/90 pt-3">
+                    <div className="mt-4 border-t border-[#4A4A4F]/40 pt-3">
                       <a
                         href={cert.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200"
+                        className="text-xs font-medium text-[#D1B26F] hover:text-[#DFC58A]"
                       >
-                        <span>Verify Official Credential</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        Verify Official Credential ↗
                       </a>
                     </div>
                   )}

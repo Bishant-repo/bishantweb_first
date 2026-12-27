@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, ChevronDown, ExternalLink, Image as ImageIcon, MapPin } from 'lucide-react';
 import { EXPERIENCE_ITEMS } from '../data/portfolioData';
 import type { LightboxPayload } from './LightboxModal';
 
@@ -15,49 +14,46 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
     <section id="experience" className="cloudscape-section-soft relative scroll-mt-24 py-24 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-display text-xs font-semibold tracking-[0.24em] text-sky-400 uppercase">
+          <p className="text-xs font-medium tracking-[0.26em] text-[#D1B26F] uppercase">
             PROFESSIONAL EXPERIENCE
           </p>
-          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
+          <h2 className="font-editorial mt-3 text-4xl font-semibold tracking-tight text-[#F5F5F5] sm:text-5xl">
             From Infrastructure Foundations to Venture Leadership.
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-400">
+          <div className="gold-rule mt-4 w-16" />
+          <p className="mt-4 text-sm leading-relaxed text-[#A8A8B0] sm:text-base">
             Select any milestone below to inspect responsibilities, cloud &amp; systems exposure, and verified supporting documentation.
           </p>
         </div>
 
         {/* Interactive Vertical Timeline */}
         <div className="relative mt-12 pl-7 sm:pl-10">
-          {/* Vertical Spine */}
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-4 left-2.5 w-px bg-gradient-to-b from-sky-400 via-sky-400/30 to-transparent sm:left-3.5"
+            className="absolute top-2 bottom-4 left-2 w-px bg-gradient-to-b from-[#D1B26F] via-[#4A4A4F] to-transparent sm:left-3"
           />
 
-          <div className="space-y-5">
+          <div className="space-y-4">
             {EXPERIENCE_ITEMS.map((item) => {
               const isExpanded = expandedId === item.id;
               const isOngoingApprenticeship = item.id === 'adex-aws-apprentice';
 
               return (
                 <article key={item.id} className="relative">
-                  {/* Timeline Node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-7 top-6 flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors sm:-left-10 ${
+                    className={`absolute -left-7 top-7 h-3.5 w-3.5 rounded-full border transition-colors sm:-left-10 ${
                       isExpanded
-                        ? 'border-sky-400 bg-sky-400 shadow-[0_0_0_5px_rgba(56,189,248,0.18)]'
-                        : 'border-sky-400/60 bg-[#050912]'
+                        ? 'border-[#D1B26F] bg-[#D1B26F]'
+                        : 'border-[#D1B26F]/60 bg-[#1C1C1E]'
                     }`}
-                  >
-                    <span className={`h-1.5 w-1.5 rounded-full ${isExpanded ? 'bg-slate-950' : 'bg-sky-400'}`} />
-                  </span>
+                  />
 
                   <div
-                    className={`glass-panel overflow-hidden rounded-3xl transition-all duration-300 ${
+                    className={`glass-panel overflow-hidden rounded-2xl transition-colors duration-300 ${
                       isExpanded
-                        ? 'border-sky-400/45 shadow-[0_24px_50px_-20px_rgba(14,165,233,0.22)]'
-                        : 'hover:border-slate-600'
+                        ? 'border-[#D1B26F]/55'
+                        : 'hover:border-[#D1B26F]/35'
                     }`}
                   >
                     <button
@@ -68,44 +64,45 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
                       className="flex w-full cursor-pointer items-start justify-between gap-4 p-6 text-left sm:p-7"
                     >
                       <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-300">
-                            <Briefcase className="h-3 w-3" />
+                        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                          <span className="font-semibold tracking-wide text-[#D1B26F] uppercase">
                             {item.period}
                           </span>
                           {item.status && (
-                            <span
-                              className={`rounded-full px-3 py-1 text-xs font-medium ${
-                                isOngoingApprenticeship
-                                  ? 'border border-amber-400/35 bg-amber-400/12 text-amber-300'
-                                  : 'bg-slate-800/90 text-slate-300'
-                              }`}
-                            >
-                              {item.status}
-                            </span>
+                            <>
+                              <span className="text-[#4A4A4F]">·</span>
+                              <span
+                                className={
+                                  isOngoingApprenticeship
+                                    ? 'rounded-full border border-[#D1B26F]/45 bg-[#D1B26F]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#DFC58A]'
+                                    : 'text-[#A8A8B0]'
+                                }
+                              >
+                                {item.status}
+                              </span>
+                            </>
                           )}
                         </div>
 
-                        <h3 className="font-display text-lg font-bold text-slate-50 sm:text-xl">
+                        <h3 className="font-display text-lg font-semibold text-[#F5F5F5] sm:text-xl">
                           {item.role}
                         </h3>
 
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-slate-300">
-                          <span className="text-sky-300">{item.organization}</span>
-                          <span className="text-slate-600">·</span>
-                          <span className="inline-flex items-center gap-1 text-slate-400">
-                            <MapPin className="h-3.5 w-3.5" />
-                            {item.location}
-                          </span>
-                        </div>
+                        <p className="text-sm text-[#B5B5BD]">
+                          <span className="font-medium text-[#F5F5F5]">{item.organization}</span>
+                          <span className="mx-2 text-[#4A4A4F]">—</span>
+                          <span className="text-[#A8A8B0]">{item.location}</span>
+                        </p>
                       </div>
 
                       <span
-                        className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/80 text-slate-400 transition-transform duration-300 ${
-                          isExpanded ? 'rotate-180 border-sky-400/50 text-sky-300' : ''
+                        className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#4A4A4F] text-sm font-medium transition-colors ${
+                          isExpanded
+                            ? 'border-[#D1B26F] text-[#D1B26F]'
+                            : 'text-[#A8A8B0]'
                         }`}
                       >
-                        <ChevronDown className="h-4 w-4" />
+                        {isExpanded ? '−' : '+'}
                       </span>
                     </button>
 
@@ -118,15 +115,15 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
                           transition={{ duration: 0.28 }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-slate-800/90 px-6 pt-5 pb-6 sm:px-7 sm:pb-7">
-                            <p className="text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                          <div className="border-t border-[#4A4A4F]/45 px-6 pt-5 pb-6 sm:px-7 sm:pb-7">
+                            <p className="text-sm leading-relaxed text-[#C4C4CA] sm:text-[15px]">
                               {item.summary}
                             </p>
 
                             <ul className="mt-4 space-y-2.5">
                               {item.highlights.map((bullet, bIdx) => (
-                                <li key={bIdx} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300">
-                                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                                <li key={bIdx} className="flex items-start gap-3 text-sm leading-relaxed text-[#C4C4CA]">
+                                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#D1B26F]" />
                                   <span>{bullet}</span>
                                 </li>
                               ))}
@@ -136,23 +133,22 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
                               {item.technologies.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="rounded-full border border-slate-700/80 bg-slate-900/90 px-3 py-1 text-xs font-medium text-slate-200"
+                                  className="rounded-full border border-[#4A4A4F]/80 bg-[#1C1C1E]/85 px-3 py-1 text-xs text-[#D0D0D6]"
                                 >
                                   {tech}
                                 </span>
                               ))}
                             </div>
 
-                            <div className="mt-5 flex flex-wrap items-center gap-3">
+                            <div className="mt-6 flex flex-wrap items-center gap-4">
                               {item.website && (
                                 <a
                                   href={item.website}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 rounded-full bg-sky-400 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-300"
+                                  className="rounded-full bg-[#D1B26F] px-4 py-2 text-xs font-semibold text-[#1C1C1E] transition-colors hover:bg-[#DFC58A]"
                                 >
-                                  <span>Visit {item.organization}</span>
-                                  <ExternalLink className="h-3.5 w-3.5" />
+                                  Visit {item.organization} ↗
                                 </a>
                               )}
 
@@ -172,10 +168,9 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
                                       ],
                                     })
                                   }
-                                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sky-400/35 bg-sky-400/10 px-4 py-2 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-400/20"
+                                  className="cursor-pointer rounded-full border border-[#4A4A4F] px-4 py-2 text-xs font-medium text-[#F5F5F5] transition-colors hover:border-[#D1B26F] hover:text-[#D1B26F]"
                                 >
-                                  <ImageIcon className="h-3.5 w-3.5" />
-                                  <span>View Supporting Visual</span>
+                                  View Supporting Visual
                                 </button>
                               )}
                             </div>

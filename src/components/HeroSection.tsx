@@ -25,7 +25,6 @@ import {
   Network,
   Pause,
   Play,
-  Sparkles,
   Terminal,
   Waves,
   Workflow,
@@ -107,7 +106,7 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
     const tick = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      setOrbitAngle((prev) => (prev + dt * 5.2) % 360);
+      setOrbitAngle((prev) => (prev + dt * 5.0) % 360);
       rafId = requestAnimationFrame(tick);
     };
 
@@ -196,9 +195,9 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
     <section
       id="home"
       ref={sectionRef}
-      className="cloudscape-hero-bg relative flex min-h-screen flex-col justify-center overflow-hidden pt-20 pb-16 sm:pt-24 lg:pt-24 lg:pb-20"
+      className="cloudscape-hero-bg relative flex min-h-screen flex-col justify-center overflow-hidden pt-22 pb-16 sm:pt-26 lg:pt-26 lg:pb-20"
     >
-      {/* 3D Interactive Midnight Cloudscape Background */}
+      {/* 3D Interactive Charcoal & Gold Cloudscape Background */}
       <CloudscapeCanvas />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -209,15 +208,17 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="font-display text-xs font-semibold tracking-[0.26em] text-sky-400 uppercase sm:text-[13px]">
+          <p className="text-xs font-medium tracking-[0.28em] text-[#D1B26F] uppercase sm:text-[12.5px]">
             {HERO_CONTENT.eyebrow}
           </p>
 
-          <h1 className="font-display mt-3 text-4xl font-extrabold tracking-[-0.03em] text-slate-50 sm:text-5xl lg:text-[3.45rem] lg:leading-[1.06]">
+          <h1 className="font-editorial mt-3.5 text-5xl font-semibold tracking-[-0.015em] text-[#F5F5F5] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
             {HERO_CONTENT.heading}
           </h1>
 
-          <p className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
+          <div className="mx-auto mt-4 h-px w-16 bg-[#D1B26F]/70" />
+
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#B5B5BD] sm:text-base">
             {HERO_CONTENT.description}
           </p>
         </motion.div>
@@ -239,22 +240,22 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
               isDragging ? 'cursor-grabbing' : 'lg:cursor-grab'
             }`}
           >
-            {/* Dynamic SVG Orbital Tracks + Live Connection Beam to Active Node (Desktop) */}
+            {/* Dynamic SVG Orbital Tracks + Fine Brushed-Gold Connection Arc (Desktop) */}
             <svg
               aria-hidden="true"
               viewBox="0 0 1000 620"
               className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
             >
               <defs>
-                <linearGradient id="orbitStrokeMain" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.34" />
-                  <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.14" />
-                  <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.32" />
+                <linearGradient id="orbitStrokeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#D1B26F" stopOpacity="0.34" />
+                  <stop offset="50%" stopColor="#4A4A4F" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#D1B26F" stopOpacity="0.32" />
                 </linearGradient>
-                <linearGradient id="activeBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.2" />
-                  <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.82" />
-                  <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.95" />
+                <linearGradient id="activeBeamGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#D1B26F" stopOpacity="0.16" />
+                  <stop offset="50%" stopColor="#D1B26F" stopOpacity="0.72" />
+                  <stop offset="100%" stopColor="#DFC58A" stopOpacity="0.92" />
                 </linearGradient>
               </defs>
 
@@ -264,9 +265,9 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                 rx="375"
                 ry="220"
                 fill="none"
-                stroke="url(#orbitStrokeMain)"
-                strokeWidth="1.2"
-                strokeDasharray="6 9"
+                stroke="url(#orbitStrokeGold)"
+                strokeWidth="1.1"
+                strokeDasharray="5 9"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{ duration: 1.2, ease: 'easeOut' }}
@@ -277,8 +278,8 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                 rx="438"
                 ry="258"
                 fill="none"
-                stroke="url(#orbitStrokeMain)"
-                strokeWidth="1"
+                stroke="url(#orbitStrokeGold)"
+                strokeWidth="0.9"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{ duration: 1.4, delay: 0.15, ease: 'easeOut' }}
@@ -289,59 +290,58 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                 y1="295"
                 x2={activeCoords.x * 10}
                 y2={activeCoords.y * 6.2}
-                stroke="url(#activeBeamGrad)"
-                strokeWidth="1.6"
+                stroke="url(#activeBeamGold)"
+                strokeWidth="1.4"
                 strokeDasharray="4 5"
               />
               <circle
                 cx={activeCoords.x * 10}
                 cy={activeCoords.y * 6.2}
-                r="6"
-                fill="#38BDF8"
+                r="5.5"
+                fill="#D1B26F"
                 fillOpacity="0.35"
               />
             </svg>
 
-            {/* Studio Rim-Light Halo & Kinetic Cloud Pulse Rings behind Bishant */}
+            {/* Warm Champagne-Gold Studio Rim-Light Halo behind Bishant */}
             <motion.div
               aria-hidden="true"
               style={{ x: haloShiftX, y: haloShiftY }}
               className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
             >
-              {/* Luminous moonlight-sky backlight separating dark Bandhgala silhouette cleanly from obsidian sky */}
-              <div className="h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(186,230,253,0.3)_0%,rgba(56,189,248,0.18)_38%,rgba(14,165,233,0.06)_66%,rgba(5,9,18,0)_100%)] blur-2xl sm:h-[470px] sm:w-[470px] lg:h-[560px] lg:w-[560px]" />
+              <div className="h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(245,240,228,0.22)_0%,rgba(209,178,111,0.16)_38%,rgba(74,74,79,0.08)_66%,rgba(28,28,30,0)_100%)] blur-2xl sm:h-[470px] sm:w-[470px] lg:h-[560px] lg:w-[560px]" />
 
               <motion.div
                 animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-                transition={{ duration: 44, repeat: Infinity, ease: 'linear' }}
-                className="absolute inset-8 rounded-full border border-dashed border-sky-400/35"
+                transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-8 rounded-full border border-dashed border-[#D1B26F]/30"
               />
               <motion.div
                 animate={prefersReducedMotion ? undefined : { rotate: -360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-                className="absolute inset-16 rounded-full border border-cyan-300/25"
+                transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-16 rounded-full border border-[#4A4A4F]/55"
               />
 
-              {/* Interactive Cloud Pulse Shockwave Rings */}
+              {/* Interactive Pulse Rings */}
               <AnimatePresence>
                 {pulseCount > 0 && (
                   <motion.div
                     key={`pulse-a-${pulseCount}`}
-                    initial={{ scale: 0.48, opacity: 0.8 }}
+                    initial={{ scale: 0.48, opacity: 0.72 }}
                     animate={{ scale: 1.55, opacity: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-4 rounded-full border-2 border-sky-400/75 bg-sky-400/10"
+                    className="absolute inset-4 rounded-full border border-[#D1B26F]/75 bg-[#D1B26F]/8"
                   />
                 )}
                 {pulseCount > 0 && (
                   <motion.div
                     key={`pulse-b-${pulseCount}`}
-                    initial={{ scale: 0.42, opacity: 0.65 }}
+                    initial={{ scale: 0.42, opacity: 0.55 }}
                     animate={{ scale: 1.85, opacity: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 1.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 rounded-full border border-cyan-300/55"
+                    className="absolute inset-0 rounded-full border border-[#F5F5F5]/35"
                   />
                 )}
               </AnimatePresence>
@@ -377,22 +377,12 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                     triggerCloudPulse();
                   }
                 }}
-                aria-label="Bishant Prasad Bidari portrait — click or press Enter to trigger Cloudscape pulse"
+                aria-label="Bishant Prasad Bidari portrait — click or press Enter to trigger pulse"
                 className="group relative flex cursor-pointer flex-col items-center focus-visible:outline-none"
               >
                 <motion.div
-                  animate={
-                    prefersReducedMotion
-                      ? undefined
-                      : {
-                          y: [0, -8, 0],
-                        }
-                  }
-                  transition={{
-                    duration: 6.4,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
+                  animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
+                  transition={{ duration: 6.4, repeat: Infinity, ease: 'easeInOut' }}
                   className="relative flex justify-center"
                 >
                   <picture>
@@ -402,48 +392,48 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                       alt="Bishant Prasad Bidari — Technology Professional, Entrepreneur, and Researcher"
                       fetchPriority="high"
                       draggable={false}
-                      className="pointer-events-none h-[420px] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_34px_rgba(56,189,248,0.28)] transition-[filter] duration-500 group-hover:drop-shadow-[0_0_46px_rgba(56,189,248,0.42)] sm:h-[510px] lg:h-[590px] xl:h-[630px]"
+                      className="pointer-events-none h-[420px] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(209,178,111,0.2)] transition-[filter] duration-500 group-hover:drop-shadow-[0_0_38px_rgba(209,178,111,0.3)] sm:h-[510px] lg:h-[590px] xl:h-[630px]"
                     />
                   </picture>
                 </motion.div>
 
-                {/* Foreground Deep Obsidian Cloud Mist Veil */}
+                {/* Foreground Charcoal Mist Veil */}
                 <motion.div
                   aria-hidden="true"
                   style={{ x: wispShiftX }}
-                  className="pointer-events-none absolute -bottom-3 left-1/2 h-28 w-[350px] -translate-x-1/2 rounded-full bg-gradient-to-t from-[#050912] via-[#071122]/90 to-transparent blur-xl sm:w-[440px] lg:w-[510px]"
+                  className="pointer-events-none absolute -bottom-3 left-1/2 h-28 w-[350px] -translate-x-1/2 rounded-full bg-gradient-to-t from-[#1C1C1E] via-[#1C1C1E]/92 to-transparent blur-xl sm:w-[440px] lg:w-[510px]"
                 />
 
-                {/* Compact Floating Obsidian Glass Identity Plate */}
+                {/* Compact Floating Charcoal & Gold Identity Plate */}
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.35 }}
-                  className="glass-panel relative z-30 -mt-10 flex items-center gap-3 rounded-full px-5 py-2.5 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:-mt-12"
+                  className="glass-panel relative z-30 -mt-10 flex items-center gap-3.5 rounded-full px-5 py-2.5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:-mt-12"
                 >
                   <div className="text-left">
-                    <p className="font-display text-sm font-bold tracking-tight text-slate-50 sm:text-[15px]">
+                    <p className="font-display text-sm font-semibold tracking-tight text-[#F5F5F5] sm:text-[15px]">
                       {SITE_CONFIG.fullName}
                     </p>
-                    <p className="text-[11px] font-medium text-slate-400">
+                    <p className="text-[11px] font-medium text-[#A8A8B0]">
                       Cloud Infrastructure · Digital Innovation
                     </p>
                   </div>
-                  <span className="h-6 w-px bg-slate-700/80" />
-                  <span className="shrink-0 whitespace-nowrap rounded-full bg-sky-400/15 px-3 py-1 text-[11px] font-semibold text-sky-300 ring-1 ring-sky-400/35">
+                  <span className="h-6 w-px bg-[#4A4A4F]" />
+                  <span className="shrink-0 whitespace-nowrap rounded-full border border-[#D1B26F]/45 bg-[#D1B26F]/12 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#D1B26F]">
                     NCP-MCI 7
                   </span>
                 </motion.div>
               </motion.div>
             </motion.div>
 
-            {/* Desktop Live Orbiting Interactive Nodes (true 3D front/back occlusion around cutout!) */}
+            {/* Desktop Live Orbiting Interactive Nodes (Home Page keeps clean functional orbit icons) */}
             <div className="pointer-events-none absolute inset-0 hidden lg:block">
               {ORBIT_NODES.map((node, index) => {
                 const { x, y, depth, isBehindPortrait } = getNodePosition(index);
                 const Icon = NODE_ICONS[node.id] || Cloud;
                 const isActive = activeNode.id === node.id;
-                const depthScale = isActive ? 1.07 : isBehindPortrait ? 0.88 : 0.94 + depth * 0.08;
+                const depthScale = isActive ? 1.06 : isBehindPortrait ? 0.88 : 0.94 + depth * 0.08;
                 const nodeZ = isActive ? 45 : isBehindPortrait ? 14 : Math.round(28 + depth * 10);
 
                 return (
@@ -453,7 +443,7 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                     id={`orbit-node-${node.id}`}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{
-                      opacity: isActive ? 1 : isBehindPortrait ? 0.56 : 0.88 + depth * 0.12,
+                      opacity: isActive ? 1 : isBehindPortrait ? 0.56 : 0.9 + depth * 0.1,
                       scale: depthScale,
                     }}
                     transition={{
@@ -474,27 +464,27 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                       top: `${y}%`,
                       zIndex: nodeZ,
                     }}
-                    className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-2xl px-3.5 py-2 text-left transition-colors duration-200 ${
+                    className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl px-3.5 py-2 text-left transition-colors duration-200 ${
                       isActive
-                        ? 'border border-sky-400/80 bg-[#0D1B33]/95 shadow-[0_16px_38px_-10px_rgba(14,165,233,0.45)]'
-                        : 'glass-panel-subtle hover:border-sky-400/50 hover:bg-[#0D1B33]/90'
+                        ? 'border border-[#D1B26F]/80 bg-[#2E2E32]/95 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.85)]'
+                        : 'glass-panel-subtle hover:border-[#D1B26F]/55 hover:bg-[#2E2E32]/92'
                     }`}
                   >
-                    <div className="flex items-center gap-2 whitespace-nowrap">
+                    <div className="flex items-center gap-2.5 whitespace-nowrap">
                       <span
-                        className={`flex h-7 w-7 items-center justify-center rounded-xl transition-colors ${
+                        className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
                           isActive
-                            ? 'bg-sky-400 text-slate-950'
-                            : 'bg-sky-400/12 text-sky-300'
+                            ? 'bg-[#D1B26F] text-[#1C1C1E]'
+                            : 'bg-[#1C1C1E] text-[#D1B26F]'
                         }`}
                       >
                         <Icon className="h-3.5 w-3.5" />
                       </span>
                       <div>
-                        <p className="font-display text-xs font-semibold text-slate-100">
+                        <p className="font-display text-xs font-semibold text-[#F5F5F5]">
                           {node.label}
                         </p>
-                        <p className="text-[10px] font-medium text-slate-400">
+                        <p className="text-[10px] font-medium text-[#A8A8B0]">
                           {node.shortTag}
                         </p>
                       </div>
@@ -507,8 +497,8 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
 
           {/* Interactive Gesture Controls Bar */}
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <div className="glass-panel-subtle inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-slate-300">
-              <MoveHorizontal className="h-3.5 w-3.5 text-sky-400" />
+            <div className="glass-panel-subtle inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-[#B5B5BD]">
+              <MoveHorizontal className="h-3.5 w-3.5 text-[#D1B26F]" />
               <span className="hidden sm:inline">Drag orbit to spin · Move cursor for 3D depth · Click portrait for pulse</span>
               <span className="sm:hidden">Tap portrait for pulse · Select a node below</span>
             </div>
@@ -519,7 +509,7 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                 id="orbit-rotate-left-btn"
                 onClick={() => spinOrbitBy(-36)}
                 aria-label="Rotate technology orbit counter-clockwise"
-                className="glass-panel-subtle inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-300 transition-colors hover:border-sky-400/50 hover:bg-slate-800 hover:text-sky-300"
+                className="glass-panel-subtle inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#F5F5F5] transition-colors hover:border-[#D1B26F]/60 hover:text-[#D1B26F]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -528,7 +518,7 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                 id="orbit-autoplay-toggle"
                 onClick={() => setAutoOrbit((prev) => !prev)}
                 aria-label={autoOrbit ? 'Pause ambient orbit rotation' : 'Resume ambient orbit rotation'}
-                className="glass-panel-subtle inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-[11px] font-semibold text-slate-200 transition-colors hover:border-sky-400/50 hover:bg-slate-800 hover:text-sky-300"
+                className="glass-panel-subtle inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-[11px] font-medium text-[#F5F5F5] transition-colors hover:border-[#D1B26F]/60 hover:text-[#D1B26F]"
               >
                 {autoOrbit ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                 <span>{autoOrbit ? 'Orbiting' : 'Paused'}</span>
@@ -538,7 +528,7 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                 id="orbit-rotate-right-btn"
                 onClick={() => spinOrbitBy(36)}
                 aria-label="Rotate technology orbit clockwise"
-                className="glass-panel-subtle inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-300 transition-colors hover:border-sky-400/50 hover:bg-slate-800 hover:text-sky-300"
+                className="glass-panel-subtle inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#F5F5F5] transition-colors hover:border-[#D1B26F]/60 hover:text-[#D1B26F]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -548,16 +538,16 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
               type="button"
               id="hero-cloud-pulse-btn"
               onClick={triggerCloudPulse}
-              className="glass-panel-subtle inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold text-sky-300 transition-colors hover:border-sky-400/60 hover:bg-sky-400/15"
+              className="glass-panel-subtle inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[11px] font-medium text-[#D1B26F] transition-colors hover:border-[#D1B26F]/70 hover:bg-[#2E2E32]"
             >
               <Waves className="h-3.5 w-3.5" />
-              <span>Cloud Pulse</span>
+              <span>Pulse</span>
             </button>
           </div>
 
           {/* Mobile & Tablet Technology Orbit Selector */}
           <div className="mt-5 w-full lg:hidden">
-            <p className="mb-2.5 text-center text-xs font-semibold tracking-wider text-slate-400 uppercase">
+            <p className="mb-2.5 text-center text-[11px] font-medium tracking-[0.2em] text-[#A8A8B0] uppercase">
               Interactive Technology Orbit
             </p>
             <div className="flex flex-wrap justify-center gap-2">
@@ -574,8 +564,8 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                     }}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                       isActive
-                        ? 'bg-sky-400 text-slate-950 shadow-sm shadow-sky-400/25'
-                        : 'border border-slate-700/80 bg-slate-900/80 text-slate-200 hover:border-sky-400/50'
+                        ? 'bg-[#D1B26F] text-[#1C1C1E]'
+                        : 'border border-[#4A4A4F] bg-[#2E2E32]/80 text-[#F5F5F5] hover:border-[#D1B26F]/60'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -586,7 +576,7 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Interactive Smoked-Glass Orbit Detail Card */}
+          {/* Interactive Orbit Detail Card */}
           <div className="mt-5 w-full max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
@@ -600,19 +590,19 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
-                        <Sparkles className="h-3 w-3" />
+                      <span className="text-[11px] font-semibold tracking-wider text-[#D1B26F] uppercase">
                         {activeNode.category}
                       </span>
-                      <h2 className="font-display text-sm font-bold text-slate-50 sm:text-base">
+                      <span className="text-xs text-[#4A4A4F]">/</span>
+                      <h2 className="font-display text-sm font-semibold text-[#F5F5F5] sm:text-base">
                         {activeNode.label}
                       </h2>
-                      <span className="text-xs text-slate-600">·</span>
-                      <span className="text-xs font-medium text-sky-300">
+                      <span className="text-xs text-[#4A4A4F]">·</span>
+                      <span className="text-xs font-medium text-[#D1B26F]/90">
                         {activeNode.experienceNote}
                       </span>
                     </div>
-                    <p className="text-sm leading-relaxed text-slate-300">
+                    <p className="text-sm leading-relaxed text-[#B5B5BD]">
                       {activeNode.description}
                     </p>
                   </div>
@@ -620,7 +610,7 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
                   <button
                     type="button"
                     onClick={() => scrollToSection(activeNode.targetSection)}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-2 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-400/20 sm:self-center"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-full border border-[#D1B26F]/45 bg-[#1C1C1E]/60 px-3.5 py-2 text-xs font-medium text-[#D1B26F] transition-colors hover:bg-[#D1B26F] hover:text-[#1C1C1E] sm:self-center"
                   >
                     <span>{activeNode.targetLabel}</span>
                     <ArrowDownRight className="h-3.5 w-3.5" />
@@ -636,14 +626,14 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.28 }}
-          className="mt-7 flex flex-col items-center text-center"
+          className="mt-8 flex flex-col items-center text-center"
         >
           <div className="flex flex-wrap items-center justify-center gap-3.5">
             <button
               type="button"
               id="hero-explore-work-btn"
               onClick={() => scrollToSection(HERO_CONTENT.primaryCta.href)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-sky-400 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_14px_34px_-8px_rgba(56,189,248,0.5)] transition-all hover:-translate-y-0.5 hover:bg-sky-300"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D1B26F] px-7 py-3.5 text-sm font-semibold text-[#1C1C1E] transition-all hover:-translate-y-0.5 hover:bg-[#DFC58A]"
             >
               <span>{HERO_CONTENT.primaryCta.label}</span>
               <ArrowRight className="h-4 w-4" />
@@ -653,15 +643,15 @@ export function HeroSection({ onDownloadCv }: HeroSectionProps) {
               type="button"
               id="hero-download-cv-btn"
               onClick={onDownloadCv}
-              className="glass-panel inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-sky-400/50 hover:bg-slate-800/90"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#4A4A4F] bg-[#2E2E32]/85 px-7 py-3.5 text-sm font-semibold text-[#F5F5F5] transition-all hover:-translate-y-0.5 hover:border-[#D1B26F]/70 hover:text-[#D1B26F]"
             >
-              <Download className="h-4 w-4 text-sky-400" />
+              <Download className="h-4 w-4 text-[#D1B26F]" />
               <span>{HERO_CONTENT.secondaryCta.label}</span>
             </button>
           </div>
 
-          <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 sm:text-sm">
-            <MapPin className="h-3.5 w-3.5 text-sky-400" />
+          <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#A8A8B0] sm:text-sm">
+            <MapPin className="h-3.5 w-3.5 text-[#D1B26F]" />
             <span>{HERO_CONTENT.locationNote}</span>
           </p>
         </motion.div>

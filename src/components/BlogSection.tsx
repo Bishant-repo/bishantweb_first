@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 
 const CATEGORIES = [
@@ -26,13 +25,14 @@ export function BlogSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-display text-xs font-semibold tracking-[0.24em] text-sky-400 uppercase">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#D1B26F] uppercase">
               BLOG &amp; INSIGHTS
             </p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
+            <h2 className="font-editorial mt-3 text-4xl font-semibold tracking-tight text-[#F5F5F5] sm:text-5xl">
               Field Notes Across Cloud, Infrastructure, Management &amp; Research.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-400">
+            <div className="gold-rule mt-4 w-16" />
+            <p className="mt-4 text-sm leading-relaxed text-[#A8A8B0] sm:text-base">
               Concise technical tutorials, AWS learning notes, networking checklists, and reflections on building practical systems.
             </p>
           </div>
@@ -43,10 +43,10 @@ export function BlogSection() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
+                className={`cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
                   selectedCategory === cat
-                    ? 'bg-sky-400 text-slate-950 shadow-sm shadow-sky-400/20'
-                    : 'border border-slate-700/80 bg-slate-900/80 text-slate-300 hover:border-sky-400/50'
+                    ? 'bg-[#D1B26F] text-[#1C1C1E]'
+                    : 'border border-[#4A4A4F] bg-[#2E2E32]/70 text-[#C4C4CA] hover:border-[#D1B26F]/60'
                 }`}
               >
                 {cat}
@@ -64,36 +64,33 @@ export function BlogSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
-              className="glass-panel group flex flex-col justify-between rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/45"
+              className="glass-panel group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D1B26F]/55"
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-sky-400/15 px-3 py-1 text-[11px] font-semibold text-sky-300">
+                <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-semibold tracking-wider text-[#D1B26F] uppercase">
                     {post.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-slate-400">
-                    <Clock className="h-3.5 w-3.5" />
-                    {post.readTime}
-                  </span>
+                  <span className="text-[#A8A8B0]">{post.readTime}</span>
                 </div>
 
-                <h3 className="font-display mt-4 text-lg font-bold leading-snug text-slate-50 transition-colors group-hover:text-sky-300">
+                <h3 className="font-display mt-4 text-lg font-semibold leading-snug text-[#F5F5F5] transition-colors group-hover:text-[#D1B26F]">
                   <Link to={`/blog/${post.slug}`} className="focus:outline-none">
                     {post.title}
                   </Link>
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-[#C4C4CA]">
                   {post.summary}
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-slate-800/90 pt-4">
+              <div className="mt-6 border-t border-[#4A4A4F]/45 pt-4">
                 <div className="flex flex-wrap gap-1.5">
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-slate-800/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-300"
+                      className="rounded-full bg-[#1C1C1E]/90 px-2.5 py-0.5 text-[11px] text-[#A8A8B0]"
                     >
                       #{tag}
                     </span>
@@ -101,17 +98,13 @@ export function BlogSection() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {post.publishedDate}
-                  </span>
+                  <span className="text-xs text-[#A8A8B0]">{post.publishedDate}</span>
                   <Link
                     to={`/blog/${post.slug}`}
                     id={`read-article-${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-sky-300 transition-colors hover:text-sky-200"
+                    className="text-xs font-semibold text-[#D1B26F] transition-colors hover:text-[#DFC58A]"
                   >
-                    <span>Read Article</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    Read Article →
                   </Link>
                 </div>
               </div>

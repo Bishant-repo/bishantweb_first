@@ -1,8 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Compass, Layers, Sparkles } from 'lucide-react';
 import { ABOUT_CONTENT, SITE_CONFIG } from '../data/portfolioData';
-
-const PILLAR_ICONS = [Layers, Compass, Sparkles];
 
 export function AboutSection() {
   const scrollToExperience = () => {
@@ -23,12 +20,8 @@ export function AboutSection() {
             className="lg:col-span-5"
           >
             <div className="relative mx-auto max-w-md">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-[40px] bg-gradient-to-tr from-sky-500/18 via-cyan-400/8 to-transparent blur-2xl"
-              />
-              <div className="glass-panel relative overflow-hidden rounded-[32px] p-3">
-                <div className="overflow-hidden rounded-[24px] bg-slate-900">
+              <div className="glass-panel relative overflow-hidden rounded-2xl p-3">
+                <div className="overflow-hidden rounded-xl bg-[#151517]">
                   <img
                     src={SITE_CONFIG.portraits.about}
                     alt="Bishant Prasad Bidari — Secondary Professional Portrait"
@@ -36,16 +29,16 @@ export function AboutSection() {
                     className="aspect-[4/5] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                   />
                 </div>
-                <div className="mt-3 flex items-center justify-between gap-2 px-2 pb-1">
+                <div className="mt-3.5 flex items-center justify-between gap-2 px-1.5 pb-1">
                   <div>
-                    <p className="font-display text-sm font-bold text-slate-50">
+                    <p className="font-display text-sm font-semibold text-[#F5F5F5]">
                       Bachelor of Information Management (BIM)
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#A8A8B0]">
                       Thames International College, TU · CGPA 3.60 · 5× Merit Award
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-300">
+                  <span className="shrink-0 text-[11px] font-medium tracking-wider text-[#D1B26F] uppercase">
                     Kathmandu
                   </span>
                 </div>
@@ -61,40 +54,38 @@ export function AboutSection() {
             transition={{ duration: 0.35 }}
             className="lg:col-span-7"
           >
-            <p className="font-display text-xs font-semibold tracking-[0.24em] text-sky-400 uppercase">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#D1B26F] uppercase">
               {ABOUT_CONTENT.eyebrow}
             </p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.6rem]">
+            <h2 className="font-editorial mt-3 text-4xl font-semibold tracking-tight text-[#F5F5F5] sm:text-5xl">
               {ABOUT_CONTENT.heading}
             </h2>
+            <div className="gold-rule mt-4 w-16" />
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-300 sm:text-[17px]">
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-[#C4C4CA] sm:text-[16.5px]">
               {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
-            {/* Three Personal Identity Pillars */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {ABOUT_CONTENT.pillars.map((pillar, idx) => {
-                const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-                return (
-                  <div
-                    key={pillar.title}
-                    className="glass-panel-subtle rounded-2xl p-4 transition-all duration-300 hover:border-sky-400/45 hover:bg-[#0D1A30]"
-                  >
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/12 text-sky-300">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <h3 className="font-display mt-3 text-sm font-bold text-slate-100">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                      {pillar.detail}
-                    </p>
-                  </div>
-                );
-              })}
+            {/* Three Editorial Pillars (numbered, zero decorative icon boxes) */}
+            <div className="mt-9 grid gap-4 sm:grid-cols-3">
+              {ABOUT_CONTENT.pillars.map((pillar, idx) => (
+                <div
+                  key={pillar.title}
+                  className="glass-panel-subtle rounded-xl p-5 transition-colors duration-300 hover:border-[#D1B26F]/55"
+                >
+                  <span className="font-editorial text-lg font-semibold text-[#D1B26F]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-display mt-2 text-sm font-semibold text-[#F5F5F5]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#A8A8B0]">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <div className="mt-9">
@@ -102,10 +93,9 @@ export function AboutSection() {
                 type="button"
                 id="about-discover-journey-btn"
                 onClick={scrollToExperience}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition-all hover:bg-sky-300"
+                className="cursor-pointer rounded-full border border-[#D1B26F] bg-[#D1B26F] px-6 py-3 text-xs font-semibold tracking-wider text-[#1C1C1E] uppercase transition-colors hover:bg-[#DFC58A]"
               >
-                <span>{ABOUT_CONTENT.cta.label}</span>
-                <ArrowDown className="h-4 w-4" />
+                {ABOUT_CONTENT.cta.label} ↓
               </button>
             </div>
           </motion.div>

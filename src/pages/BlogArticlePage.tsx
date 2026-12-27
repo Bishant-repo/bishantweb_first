@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { SITE_CONFIG } from '../data/portfolioData';
 
@@ -24,21 +23,20 @@ export function BlogArticlePage() {
   if (!post) {
     return (
       <main className="mx-auto max-w-3xl px-4 pt-36 pb-24 text-center sm:px-6">
-        <p className="font-display text-xs font-semibold tracking-[0.22em] text-sky-400 uppercase">
+        <p className="text-xs font-medium tracking-[0.24em] text-[#D1B26F] uppercase">
           404 · ARTICLE NOT FOUND
         </p>
-        <h1 className="font-display mt-3 text-3xl font-extrabold text-slate-50">
+        <h1 className="font-editorial mt-3 text-4xl font-semibold text-[#F5F5F5]">
           That article could not be found.
         </h1>
-        <p className="mt-3 text-sm text-slate-400">
+        <p className="mt-3 text-sm text-[#A8A8B0]">
           Explore all cloud, infrastructure, technology management, and research notes on the homepage.
         </p>
         <Link
           to="/#blog"
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-sky-300"
+          className="mt-7 inline-block rounded-full bg-[#D1B26F] px-6 py-3 text-xs font-semibold tracking-wider text-[#1C1C1E] uppercase hover:bg-[#DFC58A]"
         >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to Blog &amp; Insights</span>
+          ← Back to Blog &amp; Insights
         </Link>
       </main>
     );
@@ -51,45 +49,41 @@ export function BlogArticlePage() {
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/#blog"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 transition-colors hover:text-sky-300"
+          className="inline-block text-xs font-semibold tracking-wider text-[#D1B26F] uppercase transition-colors hover:text-[#DFC58A]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to All Insights</span>
+          ← Back to All Insights
         </Link>
 
         <header className="mt-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-300">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <span className="font-semibold tracking-wider text-[#D1B26F] uppercase">
               {post.category}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-              <Calendar className="h-3.5 w-3.5" />
-              {post.publishedDate}
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-              <Clock className="h-3.5 w-3.5" />
-              {post.readTime}
-            </span>
+            <span className="text-[#4A4A4F]">·</span>
+            <span className="text-[#A8A8B0]">{post.publishedDate}</span>
+            <span className="text-[#4A4A4F]">·</span>
+            <span className="text-[#A8A8B0]">{post.readTime}</span>
           </div>
 
-          <h1 className="font-display mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-50 sm:text-4xl">
+          <h1 className="font-editorial mt-4 text-4xl font-semibold leading-tight tracking-tight text-[#F5F5F5] sm:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+          <div className="gold-rule mt-5 w-16" />
+          <p className="mt-5 text-base leading-relaxed text-[#C4C4CA] sm:text-lg">
             {post.summary}
           </p>
 
-          <div className="mt-6 flex items-center gap-3 border-y border-slate-800 py-4">
+          <div className="mt-6 flex items-center gap-3 border-y border-[#4A4A4F]/50 py-4">
             <img
               src={SITE_CONFIG.portraits.hero}
               alt={SITE_CONFIG.fullName}
-              className="h-10 w-10 rounded-full object-cover object-top ring-1 ring-slate-700"
+              className="h-10 w-10 rounded-full object-cover object-top ring-1 ring-[#D1B26F]/50"
             />
             <div>
-              <p className="font-display text-sm font-bold text-slate-100">
+              <p className="font-display text-sm font-semibold text-[#F5F5F5]">
                 {SITE_CONFIG.fullName}
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#A8A8B0]">
                 Cloud Infrastructure · Digital Innovation · Kathmandu, Nepal
               </p>
             </div>
@@ -97,25 +91,25 @@ export function BlogArticlePage() {
         </header>
 
         {/* Article Sections */}
-        <div className="glass-panel mt-8 space-y-8 rounded-3xl p-6 sm:p-10">
+        <div className="glass-panel mt-8 space-y-8 rounded-2xl p-6 sm:p-10">
           {post.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="font-display text-xl font-bold text-slate-50 sm:text-2xl">
+              <h2 className="font-editorial text-2xl font-semibold text-[#F5F5F5] sm:text-3xl">
                 {section.heading}
               </h2>
-              <div className="mt-3 space-y-3.5 text-sm leading-relaxed text-slate-300 sm:text-[15.5px]">
+              <div className="mt-3 space-y-3.5 text-sm leading-relaxed text-[#C4C4CA] sm:text-[15.5px]">
                 {section.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
 
               {section.codeSnippet && (
-                <div className="mt-5 overflow-hidden rounded-2xl border border-slate-700/80 bg-[#030710] text-slate-100">
-                  <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-[11px] font-medium text-slate-400">
+                <div className="mt-5 overflow-hidden rounded-xl border border-[#4A4A4F]/70 bg-[#151517] text-[#F5F5F5]">
+                  <div className="flex items-center justify-between border-b border-[#2E2E32] px-4 py-2 text-[11px] font-medium text-[#A8A8B0]">
                     <span>{section.codeSnippet.caption}</span>
-                    <span className="uppercase">{section.codeSnippet.language}</span>
+                    <span className="text-[#D1B26F] uppercase">{section.codeSnippet.language}</span>
                   </div>
-                  <pre className="overflow-x-auto p-4 text-xs leading-relaxed text-sky-200">
+                  <pre className="overflow-x-auto p-4 text-xs leading-relaxed text-[#DFC58A]">
                     <code>{section.codeSnippet.code}</code>
                   </pre>
                 </div>
@@ -126,9 +120,9 @@ export function BlogArticlePage() {
                   {section.bullets.map((bullet, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[#C4C4CA] sm:text-[15px]"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#D1B26F]" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -137,11 +131,11 @@ export function BlogArticlePage() {
             </section>
           ))}
 
-          <div className="flex flex-wrap gap-2 border-t border-slate-800 pt-6">
+          <div className="flex flex-wrap gap-2 border-t border-[#4A4A4F]/45 pt-6">
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-sky-400/12 px-3 py-1 text-xs font-medium text-sky-300"
+                className="rounded-full border border-[#4A4A4F]/70 bg-[#1C1C1E] px-3 py-1 text-xs text-[#D1B26F]"
               >
                 #{tag}
               </span>
@@ -151,21 +145,22 @@ export function BlogArticlePage() {
 
         {/* Related Articles */}
         <div className="mt-12">
-          <h2 className="font-display text-lg font-bold text-slate-100">Continue Reading</h2>
+          <h2 className="font-editorial text-2xl font-semibold text-[#F5F5F5]">Continue Reading</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {relatedPosts.map((related) => (
               <Link
                 key={related.slug}
                 to={`/blog/${related.slug}`}
-                className="glass-panel group rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-sky-400/50"
+                className="glass-panel group rounded-xl p-5 transition-colors hover:border-[#D1B26F]/60"
               >
-                <span className="text-[11px] font-semibold text-sky-400">{related.category}</span>
-                <h3 className="font-display mt-1.5 text-sm font-bold text-slate-100 group-hover:text-sky-300">
+                <span className="text-[11px] font-semibold tracking-wider text-[#D1B26F] uppercase">
+                  {related.category}
+                </span>
+                <h3 className="font-display mt-1.5 text-sm font-semibold text-[#F5F5F5] group-hover:text-[#D1B26F]">
                   {related.title}
                 </h3>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-sky-300">
-                  <span>Read Article</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                <span className="mt-3 inline-block text-xs font-semibold text-[#D1B26F]">
+                  Read Article →
                 </span>
               </Link>
             ))}

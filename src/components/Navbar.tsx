@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Download, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SITE_CONFIG } from '../data/portfolioData';
 
@@ -67,24 +67,24 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass-nav py-3 shadow-[0_12px_36px_-16px_rgba(0,0,0,0.85)]' : 'bg-transparent py-4'
+        scrolled ? 'glass-nav py-3 shadow-[0_12px_36px_-18px_rgba(0,0,0,0.85)]' : 'bg-transparent py-4'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={() => handleNavClick('home')}
-          className="group flex items-center gap-2.5 focus-visible:outline-none"
+          className="group flex items-center gap-3 focus-visible:outline-none"
           aria-label="Bishant Prasad Bidari Home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 text-sm font-bold text-slate-950 shadow-sm shadow-sky-500/30 transition-transform duration-300 group-hover:scale-105">
+          <span className="font-editorial flex h-9 w-9 items-center justify-center rounded-lg border border-[#D1B26F]/50 bg-[#2E2E32] text-base font-semibold tracking-wider text-[#D1B26F] transition-colors duration-300 group-hover:border-[#D1B26F]">
             BP
           </span>
           <div className="flex flex-col leading-tight">
-            <span className="font-display text-sm font-bold tracking-tight text-slate-50 sm:text-[15px]">
+            <span className="font-display text-sm font-semibold tracking-tight text-[#F5F5F5] sm:text-[15px]">
               {SITE_CONFIG.fullName}
             </span>
-            <span className="text-[11px] font-medium tracking-wide text-slate-400">
+            <span className="text-[11px] tracking-wide text-[#A8A8B0]">
               Kathmandu, Nepal
             </span>
           </div>
@@ -101,10 +101,10 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`cursor-pointer rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`cursor-pointer rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                   isActive
-                    ? 'bg-sky-400/15 text-sky-300'
-                    : 'text-slate-300 hover:bg-white/8 hover:text-white'
+                    ? 'text-[#D1B26F]'
+                    : 'text-[#B5B5BD] hover:text-[#F5F5F5]'
                 }`}
               >
                 {item.label}
@@ -119,10 +119,9 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
             type="button"
             id="nav-download-cv-btn"
             onClick={onDownloadCv}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:bg-sky-300 hover:shadow-md hover:shadow-sky-400/25"
+            className="cursor-pointer rounded-full border border-[#D1B26F] bg-[#D1B26F] px-5 py-2 text-xs font-semibold tracking-wider text-[#1C1C1E] uppercase transition-colors hover:bg-[#DFC58A]"
           >
-            <Download className="h-4 w-4" />
-            <span>Download CV</span>
+            Download CV
           </button>
         </div>
 
@@ -133,7 +132,7 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/85 text-slate-100 shadow-xs lg:hidden"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#4A4A4F] bg-[#2E2E32] text-[#F5F5F5] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -147,7 +146,7 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="glass-panel mx-4 mt-3 rounded-2xl p-4 lg:hidden"
+            className="glass-panel mx-4 mt-3 rounded-xl p-4 lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
@@ -155,12 +154,12 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className="w-full cursor-pointer rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-sky-400/15 hover:text-sky-300"
+                  className="w-full cursor-pointer rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-[#F5F5F5] transition-colors hover:bg-[#2E2E32] hover:text-[#D1B26F]"
                 >
                   {item.label}
                 </button>
               ))}
-              <div className="mt-3 border-t border-slate-700/60 pt-3">
+              <div className="mt-3 border-t border-[#4A4A4F]/60 pt-3">
                 <button
                   type="button"
                   id="mobile-download-cv-btn"
@@ -168,10 +167,9 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
                     setMobileOpen(false);
                     onDownloadCv();
                   }}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-300"
+                  className="w-full cursor-pointer rounded-lg bg-[#D1B26F] px-4 py-3 text-center text-xs font-semibold tracking-wider text-[#1C1C1E] uppercase transition-colors hover:bg-[#DFC58A]"
                 >
-                  <Download className="h-4 w-4" />
-                  <span>Download CV</span>
+                  Download CV
                 </button>
               </div>
             </nav>
