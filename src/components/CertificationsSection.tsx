@@ -29,13 +29,13 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-display text-xs font-semibold tracking-[0.24em] text-sky-700 uppercase">
+            <p className="font-display text-xs font-semibold tracking-[0.24em] text-sky-400 uppercase">
               CERTIFICATIONS &amp; PROFESSIONAL DEVELOPMENT
             </p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
               Verified Credentials &amp; Ongoing Cloud Mastery.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-3 text-base leading-relaxed text-slate-400">
               Filter by focus area or open any certificate to inspect the full credential and verification details. Active exam preparation is always distinguished from completed certifications.
             </p>
           </div>
@@ -49,8 +49,8 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                 onClick={() => setActiveFilter(cat)}
                 className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                   activeFilter === cat
-                    ? 'bg-sky-600 text-white shadow-sm shadow-sky-500/20'
-                    : 'border border-sky-100 bg-white/90 text-slate-600 hover:border-sky-300'
+                    ? 'bg-sky-400 text-slate-950 shadow-sm shadow-sky-400/20'
+                    : 'border border-slate-700/80 bg-slate-900/80 text-slate-300 hover:border-sky-400/50'
                 }`}
               >
                 {cat}
@@ -72,10 +72,10 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}
                 className={`glass-panel group flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 ${
-                  isPrep ? 'border-amber-200/80' : 'hover:border-sky-300/80'
+                  isPrep ? 'border-amber-400/35' : 'hover:border-sky-400/45'
                 }`}
               >
-                {/* Preview Surface */}
+                {/* Museum-Matted Certificate Surface */}
                 {cert.image ? (
                   <button
                     type="button"
@@ -89,17 +89,19 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                         externalLabel: 'Verify on Coursera',
                       })
                     }
-                    className="relative aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-sky-100/70 bg-white p-3 text-left"
+                    className="relative aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-slate-800 bg-slate-950/85 p-3 text-left"
                     aria-label={`Open ${cert.title} certificate preview`}
                   >
-                    <img
-                      src={cert.image}
-                      alt={cert.title}
-                      loading="lazy"
-                      className="h-full w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-                      <Expand className="h-3 w-3 text-sky-300" />
+                    <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-slate-900/90 p-1.5 ring-1 ring-slate-800/80">
+                      <img
+                        src={cert.image}
+                        alt={cert.title}
+                        loading="lazy"
+                        className="h-full w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <span className="absolute right-4 bottom-4 inline-flex items-center gap-1 rounded-full border border-slate-700/70 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 backdrop-blur-md">
+                      <Expand className="h-3 w-3 text-sky-400" />
                       <span>Inspect</span>
                     </span>
                   </button>
@@ -107,23 +109,23 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                   <div
                     className={`flex aspect-[16/11] flex-col items-center justify-center border-b p-6 text-center ${
                       isPrep
-                        ? 'border-amber-100 bg-gradient-to-br from-amber-50/80 via-white to-sky-50/50'
-                        : 'border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-cyan-50/60'
+                        ? 'border-amber-400/20 bg-gradient-to-br from-amber-500/12 via-slate-900 to-sky-500/10'
+                        : 'border-slate-800 bg-gradient-to-br from-sky-500/12 via-slate-900 to-cyan-500/10'
                     }`}
                   >
                     <span
                       className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
                         isPrep
-                          ? 'bg-amber-100 text-amber-700'
-                          : 'bg-sky-100 text-sky-700'
+                          ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30'
+                          : 'bg-sky-400/15 text-sky-300 ring-1 ring-sky-400/30'
                       }`}
                     >
                       {isPrep ? <Clock className="h-6 w-6" /> : <ShieldCheck className="h-6 w-6" />}
                     </span>
-                    <p className="font-display mt-3 text-sm font-bold text-slate-900">
+                    <p className="font-display mt-3 text-sm font-bold text-slate-100">
                       {cert.shortName}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-400">
                       {isPrep
                         ? 'Ongoing Apprenticeship · Exam Not Yet Taken'
                         : 'Verified Professional Credential'}
@@ -137,8 +139,8 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         isPrep
-                          ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                          : 'bg-sky-50 text-sky-700'
+                          ? 'border border-amber-400/35 bg-amber-400/12 text-amber-300'
+                          : 'bg-sky-400/15 text-sky-300'
                       }`}
                     >
                       {isPrep ? (
@@ -148,24 +150,24 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
                       )}
                       {cert.status}
                     </span>
-                    <span className="text-xs font-medium text-slate-500">{cert.date}</span>
+                    <span className="text-xs font-medium text-slate-400">{cert.date}</span>
                   </div>
 
-                  <h3 className="font-display mt-3 text-base font-bold leading-snug text-slate-900">
+                  <h3 className="font-display mt-3 text-base font-bold leading-snug text-slate-50">
                     {cert.title}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold text-sky-700">{cert.issuer}</p>
-                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                  <p className="mt-1 text-xs font-semibold text-sky-300">{cert.issuer}</p>
+                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
                     {cert.summary}
                   </p>
 
                   {cert.verifyUrl && (
-                    <div className="mt-4 border-t border-slate-100 pt-3">
+                    <div className="mt-4 border-t border-slate-800/90 pt-3">
                       <a
                         href={cert.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-sky-900"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200"
                       >
                         <span>Verify Official Credential</span>
                         <ExternalLink className="h-3.5 w-3.5" />
