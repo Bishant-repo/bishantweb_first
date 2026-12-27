@@ -4,7 +4,7 @@ Personal technology portfolio for **Bishant Prasad Bidari** ([bishantprasadbidar
 
 ## Architecture & Content Management
 
-- **Static-first deployment**: Built for **Cloudflare Pages** with zero database, server, or paid API dependencies (`public/_redirects` handles SPA routes for `/blog/:slug`).
+- **Static-first deployment**: Built for **Cloudflare Workers / Pages** with zero database, server, or paid API dependencies (`wrangler.jsonc` configures `not_found_handling: "single-page-application"` for `/blog/:slug` routes).
 - **Centralized content config**:
   - `src/data/portfolioData.ts` — Hero copy, Technology Orbit nodes, About Me, Experience Timeline, Featured Projects, Expertise domains, Achievements, Research showcase, Certifications, Collaboration categories, and Contact details.
   - `src/data/blogPosts.ts` — Static blog articles with SEO-friendly slugs; add or edit articles without changing any React components.
