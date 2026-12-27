@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cloud-canvas: #F8FBFF;
+  --color-cloud-ivory: #FCFDFF;
+  --color-cloud-mist: #EDF5FE;
+  --color-cloud-sky: #0EA5E9;
+  --color-cloud-electric: #0284C7;
+  --color-cloud-cyan: #06B6D4;
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748B;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cloud-canvas);
+    color: var(--color-ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #0284C7;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Cloudscape ambient atmospheric backdrop */
+.cloudscape-hero-bg {
+  background:
+    radial-gradient(62% 54% at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(236, 246, 255, 0.78) 45%, rgba(224, 242, 254, 0.45) 75%, rgba(248, 251, 255, 1) 100%),
+    radial-gradient(40% 35% at 15% 22%, rgba(186, 230, 253, 0.52) 0%, rgba(248, 251, 255, 0) 70%),
+    radial-gradient(38% 36% at 86% 26%, rgba(165, 243, 252, 0.42) 0%, rgba(248, 251, 255, 0) 72%),
+    linear-gradient(180deg, #F6FAFF 0%, #EDF6FF 48%, #F8FBFF 100%);
+}
+
+.cloudscape-section-soft {
+  background: linear-gradient(180deg, #F8FBFF 0%, #F1F7FE 50%, #F8FBFF 100%);
+}
+
+/* Restrained frosted glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 36px -12px rgba(14, 116, 144, 0.08),
+    0 2px 10px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(186, 230, 253, 0.6);
+  box-shadow:
+    0 8px 28px -10px rgba(2, 132, 199, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-nav {
+  background: rgba(250, 253, 255, 0.94);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.75);
+}
+
+/* Soft drifting cloud layers (lightweight CSS ambient motion) */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -1.5%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translate3d(3%, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-3%, 1.5%, 0) scale(0.99);
+  }
+  100% {
+    transform: translate3d(3%, 0, 0) scale(1.02);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 26s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 32s ease-in-out infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F7FE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BAE6FD;
+  border-radius: 9999px;
+  border: 2px solid #F1F7FE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7DD3FC;
+}
