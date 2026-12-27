@@ -96,6 +96,8 @@ export const SITE_CONFIG = {
   cvFilename: 'Bishant-Prasad-Bidari-CV.pdf',
   portraits: {
     hero: '/assets/profile/hero-portrait.jpg',
+    heroCutout: '/assets/profile/hero-portrait-cutout.webp',
+    heroCutoutFallback: '/assets/profile/hero-portrait-cutout.png',
     about: '/assets/profile/about-portrait.jpg',
     kathmandu: '/assets/profile/kathmandu-portrait.jpg',
   },

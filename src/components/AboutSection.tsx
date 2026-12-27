@@ -33,7 +33,7 @@ export function AboutSection() {
                     src={SITE_CONFIG.portraits.about}
                     alt="Bishant Prasad Bidari — Secondary Professional Portrait"
                     loading="lazy"
-                    className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                    className="aspect-[4/5] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between px-2 pb-1">
@@ -55,10 +55,10 @@ export function AboutSection() {
 
           {/* Editorial Bio Copy */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.35 }}
             className="lg:col-span-7"
           >
             <p className="font-display text-xs font-semibold tracking-[0.24em] text-sky-700 uppercase">
